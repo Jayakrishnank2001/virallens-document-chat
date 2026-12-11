@@ -1,26 +1,15 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+/* @import 'tw-animate-css';
+@import 'shadcn/tailwind.css'; */
+@custom-variant dark (&:is(.dark *));
+:root{color-scheme:light;--background:#faf9fc;--foreground:#201b29;--card:#fff;--card-foreground:#201b29;--primary:#5517dd;--primary-foreground:#fff;--muted:#f4f1f7;--muted-foreground:#777180;--border:#ece8f0;--input:#e7e1ec;--ring:#9b6aff;--radius:1rem}
+@theme inline{--color-background:var(--background);--color-foreground:var(--foreground);--color-card:var(--card);--color-card-foreground:var(--card-foreground);--color-primary:var(--primary);--color-primary-foreground:var(--primary-foreground);--color-muted:var(--muted);--color-muted-foreground:var(--muted-foreground);--color-border:var(--border);--color-input:var(--input);--color-ring:var(--ring);--radius-lg:var(--radius)}
+*{box-sizing:border-box}html,body{min-height:100%;background:#faf9fc}body{font-family:'Helveticaneue Roman','Helvetica Neue','DM Sans',Arial,sans-serif;color:#201b29}.surface-card{border:1px solid #ece8f0;border-radius:1.25rem;background:#fff;padding:1.5rem;box-shadow:0 12px 35px -30px rgba(35,15,67,.35)}.stat-card{border:1px solid #ece8f0;border-radius:1.25rem;background:#fff;padding:1.25rem;transition:transform .2s,box-shadow .2s}.stat-card:hover{transform:translateY(-3px);box-shadow:0 16px 35px -25px rgba(85,23,221,.35)}.page-title{font-family:'Sftschriftedroundtrial','DM Sans','Helvetica Neue',Arial,sans-serif;font-size:clamp(2.4rem,6vw,5rem);font-weight:700;line-height:.98;letter-spacing:-.065em;color:#201b29}.gradient-text{background:linear-gradient(100deg,#5517dd,#d228cb);background-clip:text;color:transparent}.eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9b6aff}.section-title{font-size:1.05rem;font-weight:650;color:#201b29}.muted{font-size:.82rem;color:#8a8491}.icon-link{display:flex;align-items:center;gap:.25rem;color:#6b24e8;font-size:.78rem}.icon-link svg{width:15px}.list-row{display:flex;align-items:center;gap:.75rem;border-radius:.85rem;padding:.7rem;transition:background .2s}.list-row:hover{background:#faf8fd}.file-icon{display:grid;place-items:center;border-radius:.7rem;background:#f0e8ff;padding:.6rem;color:#6b24e8}.file-icon svg{width:17px}.status{border-radius:999px;padding:.25rem .55rem;font-size:.68rem;font-weight:600}.processed{background:#e5f8ee;color:#18804b}.field{display:flex;flex-direction:column;gap:.5rem;font-size:.78rem;font-weight:600;color:#5c5564}.field input{border:1px solid #e7e1ec;border-radius:.7rem;padding:.7rem .8rem;font-size:.9rem;font-weight:400;outline:none}.field input:focus{border-color:#9b6aff;box-shadow:0 0 0 3px #efe6ff}
+.field select{appearance:none;-webkit-appearance:none;border:1px solid #e7e1ec;border-radius:.7rem;padding:.7rem 2.5rem .7rem 2.75rem;font-size:.9rem;font-weight:400;color:#201b29;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%23777180' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;background-size:15px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.field select:hover:not(:disabled){border-color:#d3c6e2}
+.field select:focus{border-color:#9b6aff;box-shadow:0 0 0 3px #efe6ff;outline:none}
+.field select:disabled{background-color:#f7f5fa;color:#a49dae;cursor:not-allowed}
+.field select option{background:#fff;color:#201b29;padding:.4rem .6rem}
+.field select option:hover,.field select option:checked{background:#efe6ff;color:#4310bd}
+@media(max-width:768px){.page-title{font-size:2.8rem}}

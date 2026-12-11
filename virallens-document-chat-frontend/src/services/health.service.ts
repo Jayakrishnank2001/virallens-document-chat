@@ -1,5 +1,5 @@
 
-import api from "@/lib/api";
+import API_BASE_URL from "@/lib/api";
 
 export interface HealthResponse {
   success: boolean;
@@ -10,7 +10,7 @@ export interface HealthResponse {
 }
 
 export const checkBackendHealth = async (): Promise<HealthResponse> => {
-  const response = await api.get<HealthResponse>("/health");
+  const response = await API_BASE_URL.get<HealthResponse>("/health");
 
   return response.data;
 };

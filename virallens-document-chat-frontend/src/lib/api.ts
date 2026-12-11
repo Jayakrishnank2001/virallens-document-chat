@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const api = axios.create({
+const API_BASE_URL = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
   headers: {
     "Content-Type": "application/json",
@@ -8,4 +8,144 @@ const api = axios.create({
   withCredentials: true,
 });
 
-export default api;
+export default API_BASE_URL;
+
+const TOKEN_KEY = 'DocuLens_token'
+const USER_KEY = 'DocuLens_user'
+
+// ---------------------------------------------------------------------------
+// API types (mirror the DTOs returned by the NestJS backend)
+// ---------------------------------------------------------------------------
+
+export interface AuthUser {
+  id: string
+  email: string
+  name: string
+  workspaceName?: string
+}
+
+export interface SignupStartResponse {
+  success: boolean
+  message: string
+  /** Only present in local dev (email service unconfigured) - the code for testing. */
+  devOtp?: string
+}
+
+// ---------------------------------------------------------------------------
+// Session helpers (persist the token across page reloads)
+// ---------------------------------------------------------------------------
+
+export class ApiError extends Error {
+  constructor(message: string, readonly statusCode: number) {
+    super(message)
+  }
+}
+
+export function getToken(): string | null {
+  return localStorage.getItem(TOKEN_KEY)
+}
+
+export function saveSession(token: string, user: AuthUser): void {
+  localStorage.setItem(TOKEN_KEY, token)
+  localStorage.setItem(USER_KEY, JSON.stringify(user))
+}
+
+/** Refresh the cached user (e.g. after a profile update) without touching the token. */
+export function saveUser(user: AuthUser): void {
+  localStorage.setItem(USER_KEY, JSON.stringify(user))
+}
+
+export function clearSession(): void {
+  localStorage.removeItem(TOKEN_KEY)
+  localStorage.removeItem(USER_KEY)
+}
+
+// ---------------------------------------------------------------------------
+// The fetch helper + every endpoint exposed by the backend
+// ---------------------------------------------------------------------------
+
+interface RequestOptions {
+  method?: string
+  body?: BodyInit | null
+}
+
+/**
+ * Performs the request and turns any non-2xx response into an ApiError.
+ * Callers decide how to read the body (JSON or binary).
+ */
+async function send(path: string, options: RequestOptions = {}): Promise<Response> {
+  const headers = new Headers()
+  // multipart bodies (FormData) set their own content-type + boundary
+  if (!(options.body instanceof FormData)) {
+    headers.set('Content-Type', 'application/json')
+  }
+  const token = getToken()
+  if (token) headers.set('Authorization', `Bearer ${token}`)
+
+  let response: Response
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      method: options.method ?? 'GET',
+      body: options.body ?? undefined,
+      headers,
+    })
+  } catch {
+    throw new ApiError('Cannot reach the API server. Is the NestJS backend running?', 0)
+  }
+
+  if (!response.ok) {
+    let message = `Request failed (${response.status})`
+    try {
+      const body = await response.json()
+      const text = typeof body === 'object' && body !== null ? body.message : null
+      if (text) message = Array.isArray(text) ? text.join(' · ') : String(text)
+    } catch {
+      // error body was not JSON - keep the generic message
+    }
+    throw new ApiError(message, response.status)
+  }
+
+  return response
+}
+
+async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  const response = await send(path, options)
+  return response.json() as Promise<T>
+}
+
+export const api = {
+  // -- auth --------------------------------------------------------------
+  login: (email: string, password: string) =>
+    request<{ token: string; user: AuthUser }>('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password }),
+    }),
+
+  register: (name: string, email: string, password: string) =>
+    request<{ token: string; user: AuthUser }>('/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({ name, email, password }),
+    }),
+
+  /** OTP signup, step 1: sends a 6-digit code to the email (resend = call again). */
+  signupStart: (email: string, password: string) =>
+    request<SignupStartResponse>('/auth/signup/start', {
+      method: 'POST',
+      body: JSON.stringify({ email, password }),
+    }),
+
+  /** OTP signup, step 2: verifies the code, saves the user and starts a session. */
+  signupVerify: (email: string, otp: string) =>
+    request<{ token: string; user: AuthUser }>('/auth/signup/verify', {
+      method: 'POST',
+      body: JSON.stringify({ email, otp }),
+    }),
+
+  me: () => request<AuthUser>('/auth/me'),
+
+  logout: () => request<{ success: boolean }>('/auth/logout', { method: 'POST' }),
+
+  updateProfile: (patch: { name?: string; email?: string; workspaceName?: string }) =>
+    request<AuthUser>('/auth/me', { method: 'PATCH', body: JSON.stringify(patch) }),
+
+}
