@@ -137,6 +137,7 @@ function Shell() {
                 <Routes>
                     <Route path="*" element={<Navigate to="/" replace />} />
                     <Route path="/documents" element={<DocumentsPage />} />
+                    <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
             </div>
         </div>

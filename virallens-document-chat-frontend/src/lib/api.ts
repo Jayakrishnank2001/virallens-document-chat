@@ -125,6 +125,12 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   return response.json() as Promise<T>
 }
 
+/** Like `request`, but for binary payloads (PDF previews / downloads). */
+async function requestBlob(path: string): Promise<Blob> {
+  const response = await send(path)
+  return response.blob()
+}
+
 export const api = {
   // -- auth --------------------------------------------------------------
   login: (email: string, password: string) =>
@@ -163,6 +169,10 @@ export const api = {
     body.append('file', file, file.name)
     return request<DocumentRecord>('/documents', { method: 'POST', body })
   },
+
+  /** The original PDF as a Blob - powers the in-app preview and downloads. */
+  documentFile: (id: string) =>
+    requestBlob(`/documents/${encodeURIComponent(id)}/file`),
 
   deleteDocument: (id: string) =>
     request<{ id: string; deleted: boolean }>(`/documents/${encodeURIComponent(id)}`, {
