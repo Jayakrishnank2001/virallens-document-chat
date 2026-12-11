@@ -2,10 +2,10 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'AI Knowledge Assistant',
-  description: 'Upload documents and get instant answers with your AI Knowledge Assistant.',
+  title: 'DocuLens Assistant',
+  description: 'Upload documents and get fast answers with your DocuLens Assistant.',
   icons: {
-    icon: [{ url: '/nexa-icon.svg', type: 'image/svg+xml' }],
+    icon: [{ url: '/doculens-icon.svg', type: 'image/svg+xml' }],
   },
 }
 

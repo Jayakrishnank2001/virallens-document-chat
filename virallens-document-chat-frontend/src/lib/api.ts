@@ -1,12 +1,4 @@
-import axios from "axios";
-
-const API_BASE_URL = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL,
-  headers: {
-    "Content-Type": "application/json",
-  },
-  withCredentials: true,
-});
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000/api';
 
 export default API_BASE_URL;
 
@@ -128,10 +120,10 @@ export const api = {
     }),
 
   /** OTP signup, step 1: sends a 6-digit code to the email (resend = call again). */
-  signupStart: (email: string, password: string) =>
+  signupStart: (name: string, email: string, password: string) =>
     request<SignupStartResponse>('/auth/signup/start', {
       method: 'POST',
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ name, email, password }),
     }),
 
   /** OTP signup, step 2: verifies the code, saves the user and starts a session. */

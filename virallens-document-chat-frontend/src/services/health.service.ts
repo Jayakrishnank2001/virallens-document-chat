@@ -10,7 +10,14 @@ export interface HealthResponse {
 }
 
 export const checkBackendHealth = async (): Promise<HealthResponse> => {
-  const response = await API_BASE_URL.get<HealthResponse>("/health");
+  const response = await fetch(`${API_BASE_URL}/health`, {
+    method: 'GET',
+    headers: { 'Content-Type': 'application/json' },
+  });
 
-  return response.data;
+  if (!response.ok) {
+    throw new Error(`Health check failed (${response.status})`);
+  }
+
+  return response.json();
 };

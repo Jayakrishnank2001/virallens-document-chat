@@ -5,6 +5,9 @@ import { Types } from "mongoose";
 
 import User, { type IUserDocument } from "../models/user.model.js";
 import RevokedToken from "../models/revoked-token.model.js";
+import crypto from "node:crypto";
+import SignupOtp from "../models/signup-otp.model.js";
+import { sendOtpEmail } from "./mail.service.js";
 
 import type {
     AuthUserPayload,
@@ -270,6 +273,120 @@ class AuthService {
 
             throw error;
         }
+    }
+
+    async startSignup(
+        name: string,
+        email: string,
+        password: string
+    ) {
+        const normalizedEmail = email.toLowerCase().trim();
+
+        const existingUser = await User.findOne({
+            email: normalizedEmail,
+        });
+
+        if (existingUser) {
+            throw new AppError(409, "Email is already registered");
+        }
+
+        const otp = crypto
+            .randomInt(0, 1000000)
+            .toString()
+            .padStart(6, "0");
+
+        const [passwordHash, otpHash] = await Promise.all([
+            bcrypt.hash(password, BCRYPT_ROUNDS),
+            bcrypt.hash(otp, BCRYPT_ROUNDS),
+        ]);
+
+        await SignupOtp.findOneAndUpdate(
+            { email: normalizedEmail },
+            {
+                name: name.trim(),
+                passwordHash,
+                otpHash,
+                expiresAt: new Date(Date.now() + 10 * 60 * 1000),
+                attempts: 0,
+            },
+            {
+                upsert: true,
+                new: true,
+                runValidators: true,
+                setDefaultsOnInsert: true,
+            }
+        );
+
+        try {
+            await sendOtpEmail({
+                email: normalizedEmail,
+                otp,
+            });
+        } catch {
+            await SignupOtp.deleteOne({ email: normalizedEmail });
+
+            throw new AppError(500, "Unable to send verification email");
+        }
+
+        return {
+            message: "Verification OTP sent successfully",
+        };
+    }
+
+    async verifySignup(email: string, otp: string) {
+        const normalizedEmail = email.toLowerCase().trim();
+
+        const signupOtp = await SignupOtp.findOne({
+            email: normalizedEmail,
+        });
+
+        if (!signupOtp) {
+            throw new AppError(400, "OTP not found or expired");
+        }
+
+        if (signupOtp.expiresAt.getTime() <= Date.now()) {
+            await SignupOtp.deleteOne({ _id: signupOtp._id });
+
+            throw new AppError(400, "OTP has expired");
+        }
+
+        if (signupOtp.attempts >= 5) {
+            await SignupOtp.deleteOne({ _id: signupOtp._id });
+
+            throw new AppError(429, "Too many incorrect OTP attempts");
+        }
+
+        const isOtpValid = await bcrypt.compare(
+            otp,
+            signupOtp.otpHash
+        );
+
+        if (!isOtpValid) {
+            signupOtp.attempts += 1;
+            await signupOtp.save();
+
+            throw new AppError(400, "Invalid OTP");
+        }
+
+        const existingUser = await User.findOne({
+            email: normalizedEmail,
+        });
+
+        if (existingUser) {
+            await SignupOtp.deleteOne({ _id: signupOtp._id });
+
+            throw new AppError(409, "Email is already registered");
+        }
+
+        const user = await User.create({
+            name: signupOtp.name,
+            email: normalizedEmail,
+            password: signupOtp.passwordHash,
+        });
+
+        await SignupOtp.deleteOne({ _id: signupOtp._id });
+
+        return this.createSession(user);
     }
 }
 

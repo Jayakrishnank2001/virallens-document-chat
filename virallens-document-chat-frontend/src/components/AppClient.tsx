@@ -75,7 +75,7 @@ function Shell() {
 
   return (
     <div
-      className={`${active === 'chat' ? 'h-screen overflow-hidden' : 'min-h-screen overflow-y-auto'} bg-[#faf9fc] md:flex`}
+      className={`${active === 'chat' ? 'h-screen overflow-hidden' : 'min-h-screen overflow-y-auto'} bg-[#f2f6f8] md:flex`}
     >
 
       {/* Mobile Drawer Backdrop & Sidebar */}
@@ -103,22 +103,20 @@ function Shell() {
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open menu"
-              className="grid size-9 place-items-center rounded-xl border border-[#ece8f0] bg-[#faf8fd] text-[#201b29] transition hover:bg-[#f0e8ff] hover:text-[#5517dd]"
+              className="grid size-9 place-items-center rounded-xl border border-[#ece8f0] bg-[#faf8fd] text-[#201b29] transition hover:bg-[#d1fae5] hover:text-[#16a34a]"
             >
               <Menu className="size-5" />
             </button>
-            <span className="font-semibold text-[#201b29]">
-              Nexa <span className="gradient-text">AI</span>
-            </span>
+            <span className="font-semibold text-[#0284c7]">DocuLens</span>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => go('chat')}
-              className="rounded-lg bg-[#5517dd] px-2.5 py-1 text-xs font-medium text-white shadow-sm hover:bg-[#4310bd]"
+              className="rounded-lg bg-[#22c55e] px-2.5 py-1 text-xs font-medium text-white shadow-sm hover:bg-[#16a34a]"
             >
-              + Chat
+              + New Chat
             </button>
           </div>
         </div>
@@ -138,3 +136,5 @@ export default function AppClient() {
     </BrowserRouter>
   )
 }
+
+
