@@ -32,20 +32,20 @@ export default function ConfirmModal({
     <Modal title={title} onClose={onClose} dismissable={!busy} labelledBy="confirm-modal-title">
       <div className="p-6">
         <div className="flex gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-red-50">
-            <AlertTriangle className="size-5 text-red-600" />
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#d1fae5] text-[#16a34a]">
+            <AlertTriangle className="size-5 text-[#16a34a]" />
           </span>
-          <p className="pt-1.5 text-sm leading-6 text-[#554e61]">{message}</p>
+          <p className="pt-1.5 text-sm leading-6 text-[#6b7280]">{message}</p>
         </div>
         <div className="mt-6 flex gap-3">
-          <Button variant="outline" onClick={onClose} disabled={busy} className="flex-1">
+          <Button variant="outline" onClick={onClose} disabled={busy} className="flex-1 text-[#6b7280] hover:bg-[#ecfdf5] hover:text-[#0ea5e9]">
             {cancelLabel}
           </Button>
           <Button
             variant="destructive"
             onClick={onConfirm}
             disabled={busy}
-            className="flex-1 bg-red-600 text-white hover:bg-red-700"
+            className="flex-1 bg-[#22c55e] text-white hover:bg-[#16a34a]"
           >
             {confirmLabel}
           </Button>

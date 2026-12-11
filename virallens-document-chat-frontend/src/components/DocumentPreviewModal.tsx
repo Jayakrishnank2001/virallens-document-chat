@@ -84,8 +84,8 @@ export default function DocumentPreviewModal({
     >
         <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-[#f4eaff]">
-              <FileText className="size-5 text-[#5517dd]" />
+            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-[#d1fae5] text-[#16a34a]">
+              <FileText className="size-5 text-[#16a34a]" />
             </span>
             <div className="min-w-0">
               <h2
@@ -121,10 +121,10 @@ export default function DocumentPreviewModal({
         </div>
 
         {/* Body - the embedded PDF viewer */}
-        <div className="relative flex-1 overflow-hidden bg-gray-100">
+        <div className="relative flex-1 overflow-hidden bg-white">
           {isLoading && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-[#554e61]">
-              <Loader2 className="size-6 animate-spin text-[#5517dd]" />
+              <Loader2 className="size-6 animate-spin text-[#0ea5e9]" />
               <p className="text-sm">Loading preview…</p>
             </div>
           )}

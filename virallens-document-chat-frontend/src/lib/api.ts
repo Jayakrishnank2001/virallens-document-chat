@@ -43,6 +43,11 @@ export interface RecentDocument {
   status: DocumentStatus
 }
 
+type DocumentsResponse = {
+  success: boolean;
+  documents: DocumentRecord[];
+};
+
 // ---------------------------------------------------------------------------
 // Session helpers (persist the token across page reloads)
 // ---------------------------------------------------------------------------
@@ -158,8 +163,11 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ email, otp }),
     }),
-  
-  documents: () => request<DocumentRecord[]>('/documents'),
+
+  documents: async () => {
+    const res = await request<DocumentsResponse>('/documents');
+    return res.documents;
+  },
 
   getDocument: (id: string) =>
     request<DocumentRecord>(`/documents/${encodeURIComponent(id)}`),

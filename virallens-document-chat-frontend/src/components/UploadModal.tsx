@@ -72,10 +72,10 @@ export default function UploadModal({
             }`}
           >
             <CloudUpload className="w-12 h-12 mx-auto mb-3 text-blue-500" />
-            <p className="text-sm font-medium text-gray-900 mb-1">
+            <p className="text-sm font-medium text-[#6b7280] mb-1">
               Drag and drop your PDF file here
             </p>
-            <p className="text-xs text-gray-600 mb-4">or</p>
+            <p className="text-xs text-[#6b7280] mb-4">or</p>
             <label>
               <input
                 type="file"
@@ -83,7 +83,7 @@ export default function UploadModal({
                 onChange={handleFileInput}
                 className="hidden"
               />
-              <span className="inline-block cursor-pointer rounded-xl bg-[#5517dd] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#4310bd]">
+              <span className="inline-block cursor-pointer rounded-xl bg-[#22c55e] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#16a34a]">
                 Choose File
               </span>
             </label>

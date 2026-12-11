@@ -100,6 +100,7 @@ export const login = async (
         res.status(200).json({
             success: true,
             message: "Login successful",
+            token: session.token,
             user: session.user,
         });
     } catch (error) {

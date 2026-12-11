@@ -67,7 +67,7 @@ export default function DocumentCard({
         {onPreview && (
           <span
             aria-hidden="true"
-            className="hidden sm:grid size-6 shrink-0 place-items-center rounded-full text-[#5517dd] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+            className="hidden sm:grid size-6 shrink-0 place-items-center rounded-full text-[#0ea5e9] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
           >
             <Eye className="w-4 h-4" />
           </span>
