@@ -23,6 +23,26 @@ export interface SignupStartResponse {
   devOtp?: string
 }
 
+export type DocumentStatus = 'processing' | 'completed' | 'failed'
+
+export interface DocumentRecord {
+  id: string
+  fileName: string
+  fileSize: string
+  fileSizeBytes: number
+  status: DocumentStatus
+  uploadedAt: string
+  pageCount: number
+}
+
+export interface RecentDocument {
+  id: string
+  name: string
+  pages: number
+  daysAgo: number
+  status: DocumentStatus
+}
+
 // ---------------------------------------------------------------------------
 // Session helpers (persist the token across page reloads)
 // ---------------------------------------------------------------------------
@@ -132,6 +152,22 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ email, otp }),
     }),
+  
+  documents: () => request<DocumentRecord[]>('/documents'),
+
+  getDocument: (id: string) =>
+    request<DocumentRecord>(`/documents/${encodeURIComponent(id)}`),
+
+  uploadDocument: (file: File) => {
+    const body = new FormData()
+    body.append('file', file, file.name)
+    return request<DocumentRecord>('/documents', { method: 'POST', body })
+  },
+
+  deleteDocument: (id: string) =>
+    request<{ id: string; deleted: boolean }>(`/documents/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    }),
 
   me: () => request<AuthUser>('/auth/me'),
 
@@ -140,4 +176,15 @@ export const api = {
   updateProfile: (patch: { name?: string; email?: string; workspaceName?: string }) =>
     request<AuthUser>('/auth/me', { method: 'PATCH', body: JSON.stringify(patch) }),
 
+}
+
+export function formatTimestamp(iso: string): string {
+  const date = new Date(iso)
+  if (isNaN(date.getTime())) return iso
+  return date.toLocaleString(undefined, {
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  })
 }

@@ -5,6 +5,7 @@ import { Menu } from 'lucide-react'
 import Sidebar from '@/components/Sidebar'
 import LoginPage from '@/components/LoginPage'
 import { api, AuthUser, clearSession, getToken, saveSession } from '@/lib/api'
+import DocumentsPage from './DocumentsPage'
 
 function Shell() {
     const navigate = useNavigate()
@@ -135,6 +136,7 @@ function Shell() {
 
                 <Routes>
                     <Route path="*" element={<Navigate to="/" replace />} />
+                    <Route path="/documents" element={<DocumentsPage />} />
                 </Routes>
             </div>
         </div>
