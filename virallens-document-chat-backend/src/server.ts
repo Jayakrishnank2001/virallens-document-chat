@@ -8,6 +8,7 @@ import cookieParser from "cookie-parser";
 import { connectDB } from "./config/database.js";
 import healthRoutes from "./routes/health.routes.js";
 import authRoutes from "./routes/auth.routes.js";
+import documentRoutes from "./routes/document.routes.js";
 import { errorMiddleware } from "./middleware/error.middleware.js";
 
 const app = express();
@@ -27,6 +28,7 @@ app.use(cookieParser());
 // API routes
 app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/documents", documentRoutes);
 
 // Error handling (must be registered after routes)
 app.use(errorMiddleware);
