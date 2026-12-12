@@ -54,10 +54,10 @@ export default function OverviewPage({ onAsk }: { onAsk: () => void }) {
             <h1 className="page-title">Your knowledge,<br /><span className="gradient-text">always within reach.</span></h1>
             <p className="mt-4 max-w-xl text-base text-[#6d6878]">Search across your documents and get grounded answers in seconds.</p>
           </div>
-          <Button onClick={onAsk} className="hidden rounded-full bg-[#5517dd] px-5 shadow-[0_10px_24px_-12px_#5517dd] hover:bg-[#4310bd] sm:flex"><MessageSquare data-icon="inline-start" />Ask your knowledge base</Button>
+          <Button onClick={onAsk} className="hidden rounded-full bg-green-500 px-5 shadow-[0_10px_24px_-12px_#1a9345] hover:bg-green-400 sm:flex"><MessageSquare data-icon="inline-start" />Ask your knowledge base</Button>
         </div>
 
-        <Button onClick={onAsk} className="mb-6 rounded-full bg-[#5517dd] px-5 sm:hidden">Ask your knowledge base</Button>
+        <Button onClick={onAsk} className="mb-6 rounded-full bg-green-500 px-5 sm:hidden">Ask your knowledge base</Button>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {statValues.map((value, index) => {
@@ -67,7 +67,7 @@ export default function OverviewPage({ onAsk }: { onAsk: () => void }) {
               <div key={label} className="stat-card">
                 <div className="flex items-center justify-between">
                   <span className="text-3xl font-semibold tracking-tight text-[#191522]">{value}</span>
-                  <span className="rounded-xl bg-[#f0e8ff] p-2 text-[#6b24e8]"><Icon /></span>
+                  <span className="rounded-xl bg-[#f0e8ff] p-2 text-[#0ea5e9]"><Icon /></span>
                 </div>
                 <span className="mt-2 text-sm text-[#777180]">{label}</span>
               </div>
@@ -113,11 +113,11 @@ export default function OverviewPage({ onAsk }: { onAsk: () => void }) {
                   {stats ? `${stats.questionsAnswered} questions answered` : 'Questions answered'}
                 </p>
               </div>
-              <Sparkles className="text-[#a433e8]" />
+              <Sparkles className="text-green-500" />
             </div>
             <div className="mt-8 flex h-28 items-end gap-2">
               {[35, 52, 44, 68, 58, 82, 76, 94, 70, 88, 100, 84].map((height, i) => (
-                <div key={i} className="flex-1 rounded-t-md bg-gradient-to-t from-[#741de5] to-[#d939cb] opacity-80" style={{ height: `${height}%` }} />
+                <div key={i} className="flex-1 rounded-t-md bg-gradient-to-t from-[#16a34a] to-[#0ea5e9] opacity-80" style={{ height: `${height}%` }} />
               ))}
             </div>
             <div className="mt-3 flex justify-between text-xs text-[#948e9c]"><span>Mon</span><span>Today</span></div>
@@ -128,7 +128,7 @@ export default function OverviewPage({ onAsk }: { onAsk: () => void }) {
           <h2 className="section-title">Frequently asked questions</h2>
           <div className="mt-4 grid gap-2 md:grid-cols-3">
             {questions.map((q) => (
-              <button key={q} onClick={() => navigate(`/chat?question=${encodeURIComponent(q)}`)} className="rounded-xl bg-[#faf8fd] p-4 text-left text-sm text-[#554e61] transition hover:bg-[#f1e9ff] hover:text-[#5517dd]">{q}<ArrowUpRight className="mt-3 text-[#a28cae]" /></button>
+              <button key={q} onClick={() => navigate(`/chat?question=${encodeURIComponent(q)}`)} className="rounded-xl bg-white p-4 text-left text-sm text-[#554e61] transition hover:bg-green-100 hover:text-green-600">{q}<ArrowUpRight className="mt-3 text-[#a28cae]" /></button>
             ))}
           </div>
         </div>
