@@ -74,6 +74,22 @@ export interface ConversationSummary {
   messageCount: number
 }
 
+export interface OverviewStats {
+  documents: number
+  pages: number
+  processedPercent: number
+  conversations: number
+  questionsAnswered: number
+}
+
+export interface RecentDocument {
+  id: string
+  name: string
+  pages: number
+  daysAgo: number
+  status: DocumentStatus
+}
+
 type DocumentsResponse = {
   success: boolean;
   documents: DocumentRecord[];
@@ -247,6 +263,10 @@ export const api = {
     request<{ id: string; deleted: boolean }>(`/conversations/${encodeURIComponent(id)}`, {
       method: 'DELETE',
     }),
+  
+  stats: () => request<OverviewStats>('/overview/stats'),
+
+  recentDocuments: () => request<RecentDocument[]>('/overview/recent-documents'),
 }
 
 export function formatTimestamp(iso: string): string {

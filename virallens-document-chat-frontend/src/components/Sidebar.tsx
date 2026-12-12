@@ -93,16 +93,6 @@ export default function Sidebar({ activeTab, onTabChange, onLogout, user, onClos
 
       <div className="mt-auto flex flex-col gap-1">
         <button
-          onClick={() => handleTabClick('settings')}
-          className={cn(
-            'flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition',
-            activeTab === 'settings' ? 'bg-[#d1fae5] text-[#16a34a]' : 'text-[#6b7280] hover:bg-[#ecfdf5]',
-          )}
-        >
-          <Settings className="size-4" />
-          Settings
-        </button>
-        <button
           onClick={handleLogoutClick}
           className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-[#c23a5b] hover:bg-[#fef2f2] hover:text-[#b91c1c]"
         >
