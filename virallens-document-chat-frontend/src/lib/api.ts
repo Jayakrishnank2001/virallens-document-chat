@@ -5,9 +5,6 @@ export default API_BASE_URL;
 const TOKEN_KEY = 'DocuLens_token'
 const USER_KEY = 'DocuLens_user'
 
-// ---------------------------------------------------------------------------
-// API types (mirror the DTOs returned by the NestJS backend)
-// ---------------------------------------------------------------------------
 
 export interface AuthUser {
   id: string
@@ -154,7 +151,7 @@ async function send(path: string, options: RequestOptions = {}): Promise<Respons
       headers,
     })
   } catch {
-    throw new ApiError('Cannot reach the API server. Is the NestJS backend running?', 0)
+    throw new ApiError('Cannot reach the API server. Is the backend running?', 0)
   }
 
   if (!response.ok) {
