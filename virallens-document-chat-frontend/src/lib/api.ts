@@ -259,11 +259,17 @@ export const api = {
   conversations: () => request<ConversationSummary[]>('/conversations'),
 
   // -- chat ------------------------------------------------------------------
-  ask: (question: string, conversationId?: string) =>
-    request<ConversationDetail>('/chat', {
+  ask: async (question: string, conversationId?: string) => {
+    const response = await request<{
+      success: boolean
+      data: ConversationDetail
+    }>('/chat', {
       method: 'POST',
       body: JSON.stringify({ question, conversationId }),
-    }),
+    })
+
+    return response.data
+  },
 
   createConversation: (title?: string) =>
     request<ConversationDetail>('/conversations', {

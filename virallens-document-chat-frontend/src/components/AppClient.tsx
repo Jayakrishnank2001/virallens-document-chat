@@ -42,7 +42,7 @@ function Shell() {
             saveSession(token, loggedIn)
             setUser(loggedIn)
             setAuth(true)
-            navigate('/')
+            navigate('/overview')
             return { success: true }
         } catch (error) {
             return {
@@ -67,7 +67,7 @@ function Shell() {
         saveSession(token, loggedIn)
         setUser(loggedIn)
         setAuth(true)
-        navigate('/')
+        navigate('/overview')
     }
 
     if (!auth) return <LoginPage onLogin={handleLogin} onAuthenticated={handleAuthenticated} />
@@ -138,7 +138,7 @@ function Shell() {
                 </div>
 
                 <Routes>
-                    <Route path="*" element={<Navigate to="/" replace />} />
+                    <Route path="/" element={<OverviewPage onAsk={() => go('chat')} />} />
                     <Route path="/overview" element={<OverviewPage onAsk={() => go('chat')} />} />
                     <Route path="/documents" element={<DocumentsPage />} />
                     <Route path="/chat" element={<ChatPage />} />

@@ -74,6 +74,7 @@ export const register = async (
         res.status(201).json({
             success: true,
             message: "Account created successfully",
+            token: session.token,
             user: session.user,
         });
     } catch (error) {
@@ -212,6 +213,7 @@ export const verifySignup = async (
         res.status(201).json({
             success: true,
             message: "Account created successfully",
+            token: result.token,
             user: result.user,
         });
     } catch (error) {

@@ -24,15 +24,14 @@ export default function ChatMessage({ role, content, timestamp, sources, bubbleC
   return (
     <div className={`mb-5 flex ${isUser ? 'justify-end' : 'justify-start'} gap-3`}>
       {!isUser && (
-        <div className="mt-1 grid size-8 shrink-0 place-items-center rounded-xl bg-[#f0e8ff] text-[#6a15fc]">
+        <div className="mt-1 grid size-8 shrink-0 place-items-center rounded-xl bg-[#f0e8ff] text-[#16a34a]">
           <WandSparkles className="size-4" />
         </div>
       )}
       <div
-        className={`${isUser ? 'max-w-xs rounded-2xl rounded-tr-sm text-white lg:max-w-md xl:max-w-lg' : 'max-w-2xl rounded-2xl rounded-tl-sm border border-[#eadffb] bg-white text-[#342b42] shadow-sm'} p-4 transition-shadow hover:shadow-md`}
-        style={isUser && bubbleColor ? { backgroundColor: bubbleColor } : undefined}
+        className={`${isUser ? 'max-w-xs rounded-2xl rounded-tr-sm bg-green-500 text-white lg:max-w-md xl:max-w-lg' : 'max-w-2xl rounded-2xl rounded-tl-sm border border-[#86efac] bg-white text-[#342641] shadow-[0_10px_20px_rgba(34,197,94,.12)]'} p-4 transition-shadow hover:shadow-md`}
       >
-        <div className={`prose prose-sm max-w-none ${isUser ? 'prose-invert' : 'prose-headings:text-[#201b29] prose-p:text-[#4e4264] prose-strong:text-[#201b29] prose-code:text-[#6a15fc]'}`}>
+        <div className={`prose prose-sm max-w-none ${isUser ? 'prose-invert' : 'prose-headings:text-[#201b29] prose-p:text-[#4e4264] prose-strong:text-[#201b29] prose-code:text-[#16a34a]'}`}>
           <ReactMarkdown
             components={{
               code({ className, children, ...props }) {
@@ -61,7 +60,7 @@ export default function ChatMessage({ role, content, timestamp, sources, bubbleC
                   key={`${source.name}-${source.page}`}
                   className="flex w-full items-center gap-3 rounded-xl border border-[#eadffb] bg-[#fcfaff] p-2.5"
                 >
-                  <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#f0e8ff] text-[#6a15fc]">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#f0e8ff] text-[#16a34a]">
                     <FileText className="size-4" />
                   </span>
                   <span className="min-w-0 flex-1">

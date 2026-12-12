@@ -163,13 +163,13 @@ export default function ChatPage() {
         ))}
         {isLoading && (
           <div className="flex items-start gap-3">
-            <div className="grid size-8 shrink-0 place-items-center rounded-xl bg-[#f0e8ff] text-[#6a15fc]"><WandSparkles className="size-4" /></div>
+            <div className="grid size-8 shrink-0 place-items-center rounded-xl bg-[#f0e8ff] text-[#16a34a]"><WandSparkles className="size-4" /></div>
             <div className="rounded-2xl rounded-tl-sm border border-[#eadffb] bg-white p-4">
-              <p className="mb-3 text-xs font-medium text-[#6a15fc]">{loadingPhase}</p>
+              <p className="mb-3 text-xs font-medium text-[#16a34a]">{loadingPhase}</p>
               <div className="flex gap-1.5">
                 <span className="size-2 animate-bounce rounded-full bg-[#b895ff]" />
                 <span className="size-2 animate-bounce rounded-full bg-[#8c5cf6] [animation-delay:120ms]" />
-                <span className="size-2 animate-bounce rounded-full bg-[#6a15fc] [animation-delay:240ms]" />
+                <span className="size-2 animate-bounce rounded-full bg-[#16a34a] [animation-delay:240ms]" />
               </div>
             </div>
           </div>
