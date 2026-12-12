@@ -148,3 +148,5 @@ export class ConversationsService {
     });
   }
 }
+
+export const conversationsService = new ConversationsService();

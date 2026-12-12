@@ -12,6 +12,7 @@ import documentRoutes from "./routes/document.routes.js";
 import chatRoutes from "./routes/chat.routes.js";
 import { errorMiddleware } from "./middleware/error.middleware.js";
 import { vectorIndexService } from "./services/vector-index.service.js";
+import conversationRoutes from "./routes/conversation.routes.js";
 
 const app = express();
 
@@ -32,6 +33,7 @@ app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/documents", documentRoutes);
 app.use("/api/chat", chatRoutes);
+app.use("/api/conversations", conversationRoutes);
 
 // Error handling (must be registered after routes)
 app.use(errorMiddleware);
