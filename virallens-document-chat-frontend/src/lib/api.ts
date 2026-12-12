@@ -43,6 +43,29 @@ export interface RecentDocument {
   status: DocumentStatus
 }
 
+export interface SourceRef {
+  name: string
+  page: number
+  relevance?: string
+}
+
+
+export interface ChatMessage {
+  id: string
+  role: 'user' | 'assistant'
+  content: string
+  timestamp: string
+  sources?: SourceRef[]
+}
+
+export interface ConversationDetail {
+  id: string
+  title: string
+  preview: string
+  date: string
+  messages: ChatMessage[]
+}
+
 type DocumentsResponse = {
   success: boolean;
   documents: DocumentRecord[];
@@ -194,6 +217,16 @@ export const api = {
   updateProfile: (patch: { name?: string; email?: string; workspaceName?: string }) =>
     request<AuthUser>('/auth/me', { method: 'PATCH', body: JSON.stringify(patch) }),
 
+  conversation: (id: string) =>
+    request<ConversationDetail>(`/conversations/${encodeURIComponent(id)}`),
+
+  // -- chat ------------------------------------------------------------------
+  ask: (question: string, conversationId?: string) =>
+    request<ConversationDetail>('/chat', {
+      method: 'POST',
+      body: JSON.stringify({ question, conversationId }),
+    }),
+
 }
 
 export function formatTimestamp(iso: string): string {
@@ -205,4 +238,11 @@ export function formatTimestamp(iso: string): string {
     hour: 'numeric',
     minute: '2-digit',
   })
+}
+
+/** "2:28 PM" style, used for chat bubbles. */
+export function formatClock(iso: string): string {
+  const date = new Date(iso)
+  if (isNaN(date.getTime())) return iso
+  return date.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
 }

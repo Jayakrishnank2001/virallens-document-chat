@@ -6,6 +6,7 @@ import Sidebar from '@/components/Sidebar'
 import LoginPage from '@/components/LoginPage'
 import { api, AuthUser, clearSession, getToken, saveSession } from '@/lib/api'
 import DocumentsPage from './DocumentsPage'
+import ChatPage from './ChatPage'
 
 function Shell() {
     const navigate = useNavigate()
@@ -137,6 +138,7 @@ function Shell() {
                 <Routes>
                     <Route path="*" element={<Navigate to="/" replace />} />
                     <Route path="/documents" element={<DocumentsPage />} />
+                    <Route path="/chat" element={<ChatPage />} />
                     <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
             </div>
