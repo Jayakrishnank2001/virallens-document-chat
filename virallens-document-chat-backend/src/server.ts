@@ -9,7 +9,9 @@ import { connectDB } from "./config/database.js";
 import healthRoutes from "./routes/health.routes.js";
 import authRoutes from "./routes/auth.routes.js";
 import documentRoutes from "./routes/document.routes.js";
+import chatRoutes from "./routes/chat.routes.js";
 import { errorMiddleware } from "./middleware/error.middleware.js";
+import { vectorIndexService } from "./services/vector-index.service.js";
 
 const app = express();
 
@@ -29,6 +31,7 @@ app.use(cookieParser());
 app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/documents", documentRoutes);
+app.use("/api/chat", chatRoutes);
 
 // Error handling (must be registered after routes)
 app.use(errorMiddleware);
@@ -36,6 +39,7 @@ app.use(errorMiddleware);
 const startServer = async (): Promise<void> => {
   try {
     await connectDB();
+    await vectorIndexService.ensureIndex();
 
     app.listen(PORT, () => {
       console.log(`Server running on http://localhost:${PORT}`);
