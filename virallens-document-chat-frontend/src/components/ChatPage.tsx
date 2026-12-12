@@ -141,14 +141,14 @@ export default function ChatPage() {
       <Header title="Chat" description="Ask questions about your documents" compact />
       <div className="flex shrink-0 items-center justify-between border-b border-[#eadffb] bg-white/70 px-6 py-2.5 text-xs">
         <div className="flex items-center gap-3">
-          <span className="rounded-full bg-[#f0e8ff] px-2.5 py-1 text-[#5517dd]">All documents</span>
+          <span className="rounded-full bg-green-100 px-2.5 py-1 text-green-600">All documents</span>
           <span className="flex items-center gap-1 text-emerald-600"><span className="size-1.5 rounded-full bg-emerald-500" /> DocuLens AI ready</span>
         </div>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto p-6 lg:p-8">
         {messages.length === 0 && (
           <div className="mx-auto flex max-w-lg flex-col items-center py-16 text-center">
-            <div className="mb-5 grid size-16 place-items-center rounded-2xl bg-[#6a15fc] text-white shadow-lg shadow-[#6a15fc]/20"><Sparkles className="size-8" /></div>
+            <div className="mb-5 grid size-16 place-items-center rounded-2xl bg-green-100 text-green-900 shadow-lg shadow-green-200"><Sparkles className="size-8" /></div>
             <h2 className="text-2xl font-bold text-[#201b29]">What would you like to know?</h2>
             <p className="mt-2 text-sm text-[#766b87]">Ask anything about your uploaded documents and DocuLens AI will find the answer for you.</p>
             <div className="mt-8 grid w-full gap-2 sm:grid-cols-2">
@@ -159,7 +159,7 @@ export default function ChatPage() {
           </div>
         )}
         {messages.map((message, index) => (
-          <ChatMessage key={message.id ?? index} {...message} bubbleColor={message.role === 'user' ? '#6a15fc' : undefined} />
+          <ChatMessage key={message.id ?? index} {...message} bubbleColor={message.role === 'user' ? 'green-500' : undefined} />
         ))}
         {isLoading && (
           <div className="flex items-start gap-3">
@@ -176,11 +176,11 @@ export default function ChatPage() {
         )}
         <div ref={endRef} />
       </div>
-      <div className="shrink-0 border-t border-[#eadffb] bg-white/90 px-4 py-3 backdrop-blur lg:px-6">
+      <div className="shrink-0 border-b border-green-500 bg-white px-4 py-3 backdrop-blur lg:px-6">
         <form onSubmit={send} className="mx-auto flex max-w-5xl items-end gap-3">
-          <div className="flex min-h-14 flex-1 flex-col rounded-2xl border border-[#d9c3ff] bg-[#f0e8ff] px-3 py-2 shadow-inner shadow-[#e8dcff]/50">
+          <div className="flex min-h-14 flex-1 flex-col rounded-2xl border border-green-500 bg-white px-3 py-2 shadow-inner shadow-green-200/50">
             <div className="flex items-center gap-2">
-              <button type="button" aria-label="Attach document" className="rounded-lg p-1.5 text-[#6a15fc] hover:bg-white"><Paperclip className="size-4" /></button>
+              <button type="button" aria-label="Attach document" className="rounded-lg p-1.5 text-[#0ea5e9] hover:bg-white"><Paperclip className="size-4" /></button>
               <input
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
@@ -195,9 +195,9 @@ export default function ChatPage() {
               <span>Press Enter to send</span>
             </div>
           </div>
-          <Button type="submit" disabled={isLoading || !inputValue.trim()} size="icon" className="size-12 rounded-xl bg-[#6a15fc] shadow-lg shadow-[#6a15fc]/20 transition hover:-translate-y-0.5 hover:bg-[#5517dd] disabled:opacity-50"><Send className="size-4" /></Button>
+          <Button type="submit" disabled={isLoading || !inputValue.trim()} size="icon" className="size-12 rounded-xl bg-green-600 shadow-lg shadow-green-500/20 transition hover:-translate-y-0.5 hover:bg-green-500 disabled:opacity-50"><Send className="size-4" /></Button>
         </form>
-        <p className="mx-auto mt-2 max-w-5xl text-center text-[10px] text-[#9a8da8]">AI-generated answers are based on your knowledge base.</p>
+        <p className="mx-auto mt-2 max-w-5xl text-center text-[10px] text-green-500">AI-generated answers are based on your knowledge base.</p>
       </div>
     </div>
   )

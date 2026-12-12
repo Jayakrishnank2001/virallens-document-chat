@@ -66,6 +66,14 @@ export interface ConversationDetail {
   messages: ChatMessage[]
 }
 
+export interface ConversationSummary {
+  id: string
+  title: string
+  preview: string
+  date: string
+  messageCount: number
+}
+
 type DocumentsResponse = {
   success: boolean;
   documents: DocumentRecord[];
@@ -220,6 +228,8 @@ export const api = {
   conversation: (id: string) =>
     request<ConversationDetail>(`/conversations/${encodeURIComponent(id)}`),
 
+    conversations: () => request<ConversationSummary[]>('/conversations'),
+
   // -- chat ------------------------------------------------------------------
   ask: (question: string, conversationId?: string) =>
     request<ConversationDetail>('/chat', {
@@ -227,6 +237,16 @@ export const api = {
       body: JSON.stringify({ question, conversationId }),
     }),
 
+  createConversation: (title?: string) =>
+    request<ConversationDetail>('/conversations', {
+      method: 'POST',
+      body: JSON.stringify({ title }),
+    }),
+
+  deleteConversation: (id: string) =>
+    request<{ id: string; deleted: boolean }>(`/conversations/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    }),
 }
 
 export function formatTimestamp(iso: string): string {
