@@ -1,3 +1,4 @@
+
 'use client'
 
 import React from 'react'
@@ -14,6 +15,27 @@ interface DocumentCardProps {
   onDelete?: () => void
 }
 
+const statusConfig: Record<
+  DocumentStatus,
+  { bg: string; text: string; label: string }
+> = {
+  completed: {
+    bg: 'bg-green-100',
+    text: 'text-green-700',
+    label: 'Completed',
+  },
+  processing: {
+    bg: 'bg-blue-100',
+    text: 'text-blue-700',
+    label: 'Processing',
+  },
+  failed: {
+    bg: 'bg-red-100',
+    text: 'text-red-700',
+    label: 'Failed',
+  },
+}
+
 export default function DocumentCard({
   fileName,
   fileSize,
@@ -22,20 +44,19 @@ export default function DocumentCard({
   onPreview,
   onDelete,
 }: DocumentCardProps) {
-  const statusConfig: Record<DocumentStatus, { bg: string; text: string; label: string }> = {
-    completed: { bg: 'bg-green-100', text: 'text-green-700', label: 'Completed' },
-    processing: {
-      bg: 'bg-blue-100',
-      text: 'text-blue-700',
-      label: 'Processing',
-    },
-    failed: { bg: 'bg-red-100', text: 'text-red-700', label: 'Failed' },
+  // Protect the UI against unexpected or missing API status values.
+  const config = statusConfig[status] ?? {
+    bg: 'bg-gray-100',
+    text: 'text-gray-700',
+    label:
+      typeof status === 'string' && status.trim()
+        ? status.charAt(0).toUpperCase() + status.slice(1)
+        : 'Unknown',
   }
-
-  const config = statusConfig[status]
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (!onPreview) return
+
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault()
       onPreview()
@@ -58,12 +79,14 @@ export default function DocumentCard({
     >
       <div className="flex items-center gap-3 flex-1 min-w-0">
         <FileText className="w-5 h-5 text-blue-600 flex-shrink-0" />
+
         <div className="flex-1 min-w-0">
           <p className="text-sm font-medium text-gray-900 truncate">
             {fileName}
           </p>
           <p className="text-xs text-gray-500">{fileSize}</p>
         </div>
+
         {onPreview && (
           <span
             aria-hidden="true"
@@ -73,6 +96,7 @@ export default function DocumentCard({
           </span>
         )}
       </div>
+
       <div className="flex items-center gap-4 ml-4">
         <div
           className={cn(
@@ -83,7 +107,11 @@ export default function DocumentCard({
         >
           {config.label}
         </div>
-        <p className="hidden sm:block text-xs text-gray-500 whitespace-nowrap">{uploadedAt}</p>
+
+        <p className="hidden sm:block text-xs text-gray-500 whitespace-nowrap">
+          {uploadedAt}
+        </p>
+
         {onDelete && (
           <button
             onClick={(event) => {

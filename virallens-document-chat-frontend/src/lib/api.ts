@@ -219,11 +219,23 @@ export const api = {
   getDocument: (id: string) =>
     request<DocumentRecord>(`/documents/${encodeURIComponent(id)}`),
 
-  uploadDocument: (file: File) => {
+
+  uploadDocument: async (file: File): Promise<DocumentRecord> => {
     const body = new FormData()
     body.append('file', file, file.name)
-    return request<DocumentRecord>('/documents', { method: 'POST', body })
+
+    const response = await request<{
+      success: boolean
+      message: string
+      document: DocumentRecord
+    }>('/documents', {
+      method: 'POST',
+      body,
+    })
+
+    return response.document
   },
+
 
   /** The original PDF as a Blob - powers the in-app preview and downloads. */
   documentFile: (id: string) =>
@@ -244,7 +256,7 @@ export const api = {
   conversation: (id: string) =>
     request<ConversationDetail>(`/conversations/${encodeURIComponent(id)}`),
 
-    conversations: () => request<ConversationSummary[]>('/conversations'),
+  conversations: () => request<ConversationSummary[]>('/conversations'),
 
   // -- chat ------------------------------------------------------------------
   ask: (question: string, conversationId?: string) =>
@@ -263,7 +275,7 @@ export const api = {
     request<{ id: string; deleted: boolean }>(`/conversations/${encodeURIComponent(id)}`, {
       method: 'DELETE',
     }),
-  
+
   stats: () => request<OverviewStats>('/overview/stats'),
 
   recentDocuments: () => request<RecentDocument[]>('/overview/recent-documents'),
